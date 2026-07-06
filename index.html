@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apprendre à créer une phrase de passe</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-bg" aria-hidden="true"></div>
+    <div class="container site-header-inner">
+      <p class="site-header-badge">
+        <svg class="site-header-badge-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/>
+        </svg>
+        Pédagogique · 100 % local
+      </p>
+      <h1>Apprendre à créer une <span class="site-header-accent">phrase de passe</span></h1>
+      <p class="subtitle">Comprends la force de tes mots de passe et apprends à construire une phrase de passe solide.</p>
+    </div>
+  </header>
+
+  <div class="privacy-banner">
+    <div class="container privacy-banner-inner">
+      <svg class="privacy-banner-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
+      </svg>
+      <span>Ce site fonctionne entièrement dans votre navigateur : aucun mot de passe n'est jamais envoyé ni enregistré nulle part.</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <nav class="tabs" role="tablist" aria-label="Étapes">
+      <button type="button" class="tab-button tab-button--actif" data-tab-target="tab-panel-a" role="tab" aria-selected="true">
+        Étape A · Tester mon mot de passe
+      </button>
+      <button type="button" class="tab-button" data-tab-target="tab-panel-b" role="tab" aria-selected="false">
+        Étape B · Créer une phrase de passe
+      </button>
+    </nav>
+
+    <section id="tab-panel-a" class="tab-panel card" role="tabpanel">
+      <h2>Étape A · Quelle est la force de mon mot de passe ?</h2>
+      <p class="section-intro">
+        Saisis un mot de passe que tu utilises (ou un exemple) pour voir sa force estimée et le temps qu'il faudrait à un
+        attaquant pour le deviner.
+      </p>
+
+      <div class="field-group">
+        <label for="password-a-input">Mot de passe</label>
+        <div class="password-input-row">
+          <input type="password" id="password-a-input" placeholder="Saisis un mot de passe…" autocomplete="off" />
+          <button type="button" id="password-a-toggle" class="btn-secondary" aria-pressed="false">Afficher</button>
+        </div>
+      </div>
+
+      <p id="password-a-empty-state" class="empty-state">Saisis un mot de passe ci-dessus pour voir son analyse.</p>
+      <div id="password-a-result"></div>
+
+      <div class="field-group hash-group">
+        <label>Pour comprendre : le hash de ce mot de passe (SHA-256)</label>
+        <code id="password-a-hash" class="output-text output-text--hash">—</code>
+        <p class="hash-explanation">
+          C'est cette empreinte — et non ton mot de passe en clair — qu'un site sérieux enregistre normalement.
+          Elle paraît totalement aléatoire et change entièrement au moindre caractère modifié. Mais un pirate qui vole
+          cette empreinte peut quand même la retrouver en essayant des milliards de mots de passe et en comparant
+          leurs hachages : c'est exactement ce que mesurent les scénarios « hors ligne » ci-dessus.
+        </p>
+      </div>
+
+      <div id="password-a-tips" class="tips-box"></div>
+    </section>
+
+    <section id="tab-panel-b" class="tab-panel card" role="tabpanel" hidden>
+      <h2>Étape B · Créer une phrase de passe</h2>
+      <p class="section-intro">
+        L'idée : construire <strong>UN algorithme</strong> (une méthode fixe) que tu réutiliseras systématiquement,
+        pour n'importe quel site. Seule la phrase de départ changera d'une fois à l'autre — l'algorithme, lui, reste
+        toujours le même et n'est connu que de toi.
+      </p>
+
+      <div class="field-group">
+        <label for="phrase-b-input">1. Ta phrase normale</label>
+        <input
+          type="text"
+          id="phrase-b-input"
+          placeholder="Ex. : j'aime manger des pommes le dimanche"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field-group">
+        <label>2. Choisis tes algorithmes de substitution</label>
+        <ul id="substitution-rules-list" class="rule-list"></ul>
+
+        <form id="custom-rule-form" class="custom-rule-form">
+          <input type="text" id="custom-rule-letter" maxlength="1" placeholder="Lettre" aria-label="Lettre à remplacer" />
+          <span aria-hidden="true">→</span>
+          <input type="text" id="custom-rule-replacement" placeholder="Symbole (ex. €)" aria-label="Symbole de remplacement" />
+          <button type="submit" class="btn-secondary">Ajouter une règle</button>
+        </form>
+
+        <p class="rule-note">
+          Aucun exemple n'est proposé volontairement : invente tes propres règles (ex. M → €, L → £), que toi seul
+          connais. Évite les substitutions trop connues (A → @, E → 3, O → 0…) : un pirate les essaie en premier.
+        </p>
+      </div>
+
+      <div class="field-group">
+        <label>3. Que fait-on des espaces ? (obligatoire dans ton algorithme)</label>
+        <div class="options-row">
+          <label class="option-inline">
+            <input type="radio" name="espace-mode" id="option-espace-supprimer" value="supprimer" />
+            Supprimer les espaces
+          </label>
+        </div>
+        <div class="options-row">
+          <label class="option-inline">
+            <input type="radio" name="espace-mode" id="option-espace-remplacer" value="remplacer" checked />
+            Remplacer chaque espace par un caractère
+          </label>
+          <input type="text" id="option-symbole-espace" value="-" maxlength="1" class="symbol-input" aria-label="Caractère remplaçant les espaces" />
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>4. Options supplémentaires</label>
+        <div class="options-row">
+          <label class="option-inline">
+            <input type="checkbox" id="option-camel-case" />
+            Ajouter des majuscules à chaque mot (camelCase)
+          </label>
+        </div>
+        <div class="options-row">
+          <label class="option-inline">
+            <input type="checkbox" id="option-majuscule-aleatoire" />
+            Ajouter des majuscules aléatoires
+          </label>
+        </div>
+        <div class="options-row">
+          <label class="option-inline">
+            <input type="checkbox" id="option-ajouter-chiffre" />
+            Ajouter un chiffre à la fin
+          </label>
+        </div>
+      </div>
+
+      <p id="phrase-b-empty-state" class="empty-state">Saisis une phrase ci-dessus pour générer ta phrase de passe.</p>
+
+      <div class="field-group">
+        <label>5. Ta phrase de passe obtenue</label>
+        <div class="output-row">
+          <code id="phrase-b-output-text" class="output-text"></code>
+          <button type="button" id="phrase-b-copy" class="btn-secondary">Copier</button>
+        </div>
+      </div>
+
+      <div id="phrase-b-result-apres"></div>
+
+      <p class="pedagogy-note">
+        💡 Le vrai gain de robustesse vient surtout de la <strong>longueur</strong> de la phrase, combinée à des
+        règles <strong>personnalisées</strong> que toi seul connais, et à quelques éléments aléatoires (majuscule,
+        chiffre). Garde toujours le même algorithme : seule la phrase change d'un site à l'autre.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Site pédagogique — les calculs de force utilisent la librairie <a href="https://github.com/dropbox/zxcvbn" target="_blank" rel="noopener">zxcvbn</a>, chargée localement, sans aucune connexion réseau.</p>
+      <p class="footer-contact">
+        Une question, une suggestion ? Contacte-moi : <a href="mailto:contact@yoanpouzet.fr">contact@yoanpouzet.fr</a>
+        ·
+        <a href="https://github.com/Yoax/" class="footer-social-link" target="_blank" rel="noopener" aria-label="Profil GitHub de Yoax">
+          <svg class="footer-social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+        </a>
+        ·
+        <a href="https://www.linkedin.com/in/yoanpouzet/" class="footer-social-link" target="_blank" rel="noopener" aria-label="Profil LinkedIn de Yoan Pouzet">
+          <svg class="footer-social-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 4.126 0 2.063 2.063 0 0 1-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/vendor/zxcvbn.js"></script>
+  <script src="js/crack-time-fr.js"></script>
+  <script src="js/strength-ui.js"></script>
+  <script src="js/step-a.js"></script>
+  <script src="js/step-b.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
